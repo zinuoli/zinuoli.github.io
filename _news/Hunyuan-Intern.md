@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-🚀 Started as a Qingyun Research Intern at **Tencent HY**, working on Reinforcement Learning on Video Understanding.
+🚀 Started as a Project Up Research Intern at **Tencent Hunyuan**, working on Reinforcement Learning on Video Understanding.

@@ -163,10 +163,11 @@
         {%- if entry.abbr contains "UR" -%}
           {%- assign abbr_icon = "⏱️" -%}
         {%- endif -%}
+        {%- capture venue_label -%}{{ abbr_icon }} {{ entry.abbr }} {{ entry.year }}{% if entry.venue_note %} ({{ entry.venue_note }}){% endif %}{%- endcapture -%}
         {%- if site.data.venues[entry.abbr] -%}
-          <span class="venue-abbr" style="color: {{ site.data.venues[entry.abbr].color }};">{{ abbr_icon }} {{ entry.abbr }} {{ entry.year }}</span><span class="venue-separator">|</span>
+          <span class="venue-abbr" style="color: {{ site.data.venues[entry.abbr].color }};">{{ venue_label }}</span><span class="venue-separator">|</span>
         {% else %}
-          <span class="venue-abbr">{{ abbr_icon }} {{ entry.abbr }} {{ entry.year }}</span><span class="venue-separator">|</span>
+          <span class="venue-abbr">{{ venue_label }}</span><span class="venue-separator">|</span>
         {% endif %}
       {%- endif -%}
       {{ periodical | strip }}
@@ -174,7 +175,7 @@
         <span class="ccf-badge ccf-badge-{{ entry.ccf | downcase | replace: '-', '' }}">{{ entry.ccf }}</span>
       {%- endif -%}
       {%- if entry.core -%}
-        <span class="core-badge core-badge-{{ entry.core | downcase | replace: '-', '' | replace: '*', 'star' }}">{{ entry.core }}</span>
+        <span class="core-badge core-badge-{{ entry.core | downcase | remove: '-' | remove: ' ' | replace: '*', 'star' }}">{{ entry.core }}</span>
       {%- endif -%}
       {%- if entry.sci -%}
         <span class="sci-badge sci-badge-{{ entry.sci | downcase | replace: '-', '' }}">{{ entry.sci }}</span>
